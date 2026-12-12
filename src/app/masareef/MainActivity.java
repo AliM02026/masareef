@@ -37,7 +37,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         repo = new Repo(this);
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#F4F6F5"));
+        web.setBackgroundColor(Color.parseColor("#F3F5FB"));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);

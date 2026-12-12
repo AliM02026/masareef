@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apk": "https://raw.githubusercontent.com/AliM02026/masareef/main/releases/Masareef-1.1.apk",
-  "sha256": "7d496504b9b08973d9006856175ba46b202445d3b79785da5e04c9df5ad25f33",
-  "notes": "Automatic updates and a 'Send a report to Claude' button in Settings."
+  "versionCode": 3,
+  "versionName": "1.2",
+  "apk": "https://raw.githubusercontent.com/AliM02026/masareef/main/releases/Masareef-1.2.apk",
+  "sha256": "ba8a54482e8039a3537337c2fbc17536bc28d625a898dd7699f6068cb65768c4",
+  "notes": "New Year and Search tabs (search by shop or person with any date range) and a brighter look."
 }

@@ -6,43 +6,52 @@
 <title>Masareef</title>
 <style>
 :root{
-  --bg:#F4F6F5; --card:#FFFFFF; --ink:#16201C; --ink2:#5B6863; --line:#E3E8E6;
-  --brand:#0F6E4F; --brand2:#0B5A40; --spend:#B3261E; --inc:#1B7F3B; --chip:#EEF3F1;
+  --bg:#F3F5FB; --card:#FFFFFF; --ink:#141A2E; --ink2:#5E6782; --line:#E4E7F2;
+  --brand:#6C3BF5; --brand2:#4F1FD6; --spend:#E5484D; --inc:#12A150; --chip:#F0EDFF;
+  --grad:linear-gradient(135deg,#7B2FF7 0%,#3D5AFE 45%,#00C2A8 100%);
+  --hero:linear-gradient(135deg,#FF5F6D 0%,#FF8A3D 50%,#FFC371 100%);
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#101513;--card:#1A211E;--ink:#E8EEEB;--ink2:#9AA8A2;--line:#2A3430;--chip:#23302B;--spend:#FF8A80;--inc:#7BD88F}
+  :root{--bg:#0E1020;--card:#191C33;--ink:#EEF0FA;--ink2:#A3A9C7;--line:#2A2F4D;--chip:#272A4A;--spend:#FF8A80;--inc:#5EE38F;--brand:#9C7BFF}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--brand2);color:#fff;padding:12px 16px 10px}
+header{position:sticky;top:0;z-index:5;background:var(--grad);color:#fff;padding:14px 16px 12px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(79,31,214,.28)}
 header .row{display:flex;align-items:center;justify-content:space-between}
-header h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px}
+header h1{font-size:21px;margin:0;font-weight:800;letter-spacing:.3px}
+header h1:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFD54F;margin-right:8px;box-shadow:0 0 10px #FFD54F;vertical-align:2px}
 .month{display:flex;align-items:center;gap:6px;margin-top:6px}
 .month b{flex:1;text-align:center;font-size:16px;font-weight:600}
 .month small{display:block;font-weight:400;opacity:.8;font-size:12px}
-.iconbtn{background:rgba(255,255,255,.14);border:0;color:#fff;width:38px;height:34px;border-radius:10px;font-size:20px}
+.iconbtn{background:rgba(255,255,255,.22);border:0;color:#fff;width:38px;height:34px;border-radius:10px;font-size:20px}
 .iconbtn:disabled{opacity:.3}
 main{padding:12px 12px 90px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(40,30,120,.07)}
+.card.hero{background:var(--hero);color:#fff;box-shadow:0 8px 22px rgba(255,95,109,.30)}
+.card.hero .lbl,.card.hero .cmp{color:rgba(255,255,255,.9)}
+.card.hero .trio>div{background:rgba(255,255,255,.22)}
+.card.hero .v,.card.hero .v.pos{color:#fff}
+.card.hero .muted,.card.hero .kv span:first-child{color:rgba(255,255,255,.92)}
+.card.hero .kv{border-color:rgba(255,255,255,.3)}
 .hero .big{font-size:30px;font-weight:700;letter-spacing:-.5px}
 .hero .lbl{color:var(--ink2);font-size:13px}
 .trio{display:flex;gap:10px;margin-top:12px}
 .trio>div{flex:1;background:var(--chip);border-radius:12px;padding:8px 10px}
 .trio .v{font-weight:650;font-size:15px}
 .cmp{font-size:12.5px;color:var(--ink2);margin-top:6px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink2);margin:4px 2px 10px;font-weight:650}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--brand);margin:4px 2px 10px;font-weight:650}
 .cat{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line)}
 .cat:first-of-type{border-top:0}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .cat .nm{flex:1;min-width:0}
 .cat .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:5px;border-radius:3px;background:var(--chip);margin-top:4px;overflow:hidden}
+.bar{height:7px;border-radius:3px;background:var(--chip);margin-top:4px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:3px}
 .cat .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .cat .amt small{display:block;color:var(--ink2);font-weight:400}
 .day{font-size:12.5px;color:var(--ink2);margin:14px 4px 6px;display:flex;justify-content:space-between}
-.tx{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border-radius:12px;margin-bottom:6px}
-.av{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none;font-size:14px}
+.tx{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border-radius:14px;margin-bottom:6px;box-shadow:0 1px 6px rgba(40,30,120,.05)}
+.av{width:38px;height:38px;border-radius:12px;box-shadow:inset 0 -8px 14px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none;font-size:14px}
 .tx .mid{flex:1;min-width:0}
 .tx .mer{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tx .sub{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -50,13 +59,19 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink2)
 .tx .a small{display:block;font-weight:400;font-size:11.5px;color:var(--ink2)}
 .neg{color:var(--ink)} .pos{color:var(--inc)} .ign{color:var(--ink2);text-decoration:line-through}
 .filter{display:flex;gap:8px;align-items:center;margin:4px 0 8px;flex-wrap:wrap}
-.chipx{background:var(--brand);color:#fff;border-radius:16px;padding:5px 12px;font-size:13px;border:0}
+.presets{display:flex;gap:6px;overflow-x:auto;margin:8px 0;padding-bottom:2px}
+.presets button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 11px;font:inherit;font-size:13px}
+.presets button.on{border-color:var(--brand);background:var(--chip);font-weight:650}
+.dates{display:flex;gap:8px;align-items:center}
+.dates input{flex:1;min-width:0}
+.chipx{background:var(--grad);color:#fff;border-radius:16px;padding:5px 12px;font-size:13px;border:0}
 input[type=search],input[type=text],input[type=number],textarea,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;border:0;background:none;padding:10px 0 12px;color:var(--ink2);font:inherit;font-size:12.5px}
+nav button{flex:1;border:0;background:none;padding:9px 0 11px;color:var(--ink2);font:inherit;font-size:11.5px}
 nav button svg{display:block;margin:0 auto 2px;width:22px;height:22px}
-nav button.on{color:var(--brand);font-weight:650}
-.btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;margin-top:10px}
+nav button.on{color:var(--brand);font-weight:700}
+nav button.on svg{background:var(--chip);border-radius:10px;padding:2px 8px;width:40px;box-sizing:content-box;margin-bottom:0}
+.btn{display:block;width:100%;padding:12px;border-radius:14px;border:0;background:var(--grad);color:#fff;font:inherit;font-weight:600;margin-top:10px}
 .btn.sec{background:var(--chip);color:var(--ink)}
 .muted{color:var(--ink2);font-size:13px}
 .empty{text-align:center;color:var(--ink2);padding:30px 10px}
@@ -102,10 +117,12 @@ label.ck input{width:20px;height:20px}
     <button class="iconbtn" id="next" aria-label="Next month">›</button>
   </div>
 </header>
-<div id="upd" style="display:none;background:#FFF4D6;color:#5A4300;padding:10px 14px;font-size:14px"></div>
+<div id="upd" style="display:none;background:linear-gradient(90deg,#FFE259,#FFA751);color:#3B2600;padding:10px 14px;font-size:14px;margin:10px 12px 0;border-radius:16px"></div>
 <main id="main"></main>
 <nav id="nav">
   <button data-v="month" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Month</button>
+  <button data-v="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2M15 17h2"/></svg>Year</button>
+  <button data-v="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>Search</button>
   <button data-v="trends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trends</button>
   <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
 </nav>
@@ -155,16 +172,22 @@ function totals(list) {
 
 // ---------- rendering ----------
 function render() {
-  $('#monthbar').style.display = view === 'settings' ? 'none' : 'flex';
-  const [a, b] = period(cur);
-  const s = startDay();
-  $('#mlabel').innerHTML = MONTHS_L[cur.getMonth()] + ' ' + cur.getFullYear() +
-    (s !== 1 ? `<small>${a.getDate()} ${MONTHS[a.getMonth()]} – ${new Date(b - 864e5).getDate()} ${MONTHS[new Date(b - 864e5).getMonth()]}</small>` : '');
+  $('#monthbar').style.display = (view === 'settings' || view === 'search') ? 'none' : 'flex';
   const now = new Date();
-  $('#next').disabled = periodOf(now.getTime()) <= cur;
+  if (view === 'year') {
+    $('#mlabel').innerHTML = String(curYear);
+    $('#next').disabled = curYear >= periodOf(now.getTime()).getFullYear();
+  } else {
+    const [a, b] = period(cur);
+    const s = startDay();
+    $('#mlabel').innerHTML = MONTHS_L[cur.getMonth()] + ' ' + cur.getFullYear() +
+      (s !== 1 ? `<small>${a.getDate()} ${MONTHS[a.getMonth()]} – ${new Date(b - 864e5).getDate()} ${MONTHS[new Date(b - 864e5).getMonth()]}</small>` : '');
+    $('#next').disabled = periodOf(now.getTime()) <= cur;
+  }
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === view));
   if (!A.hasPermission()) return renderOnboarding();
-  if (view === 'month') renderMonth(); else if (view === 'trends') renderTrends(); else renderSettings();
+  if (view === 'month') renderMonth(); else if (view === 'year') renderYear(); else if (view === 'search') renderSearch();
+  else if (view === 'trends') renderTrends(); else renderSettings();
 }
 
 function renderOnboarding() {
@@ -175,7 +198,7 @@ function renderOnboarding() {
     <p class="muted">Masareef reads the transaction messages from your bank (BSF by default) and turns them into a monthly spending report.</p>
     <ul class="muted">
       <li>Only messages from your bank's sender are read. Codes (OTP) are ignored.</li>
-      <li>Everything is stored on this phone only. The app has no internet permission, so nothing can be uploaded.</li>
+      <li>Everything is stored on this phone only. The app uses the internet only to download its own updates.</li>
       <li>New messages are added as they arrive.</li>
     </ul>
     <button class="btn" onclick="askPerm()">Allow SMS access</button>
@@ -224,18 +247,30 @@ function renderMonth() {
   renderList(list);
 }
 
+// Arabic-aware text matching: ignores case, hamza forms, ta marbuta / ha, alif maqsura / ya, and diacritics
+function norm(x) {
+  return String(x || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/\s+/g, ' ').trim();
+}
+function matchText(t, q) {
+  const hay = norm([t.m, t.cat, t.note, t.body, fmt(t.total), String(t.total)].join(' '));
+  return norm(q).split(' ').every(w => hay.includes(w));
+}
 function renderList(list) {
   let l = list;
   if (filterCat) l = l.filter(t => t.cat === filterCat);
-  if (query.trim()) { const q = query.trim().toLowerCase(); l = l.filter(t => (t.m + ' ' + t.cat + ' ' + t.total + ' ' + (t.note || '')).toLowerCase().includes(q)); }
-  if (!l.length) { $('#txlist').innerHTML = `<div class="empty">${TX.length ? 'No transactions here.' : 'No bank SMS found yet. Check the sender name in Settings.'}</div>`; return; }
+  if (query.trim()) l = l.filter(t => matchText(t, query));
+  $('#txlist').innerHTML = txHtml(l, TX.length ? 'No transactions here.' : 'No bank SMS found yet. Check the sender name in Settings.', false);
+}
+function txHtml(l, emptyMsg, showYear) {
+  if (!l.length) return `<div class="empty">${emptyMsg}</div>`;
   let h = '', lastDay = '';
   l.forEach(t => {
     const d = new Date(t.ts);
     const day = d.toDateString();
     if (day !== lastDay) {
       const dayTotal = l.filter(x => new Date(x.ts).toDateString() === day && kind(x) === 'spend').reduce((s, x) => s + x.total, 0);
-      h += `<div class="day"><span>${d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})}</span><span>${dayTotal ? 'SAR ' + fmt(dayTotal) : ''}</span></div>`;
+      h += `<div class="day"><span>${d.toLocaleDateString('en-GB', showYear ? {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'} : {weekday: 'short', day: 'numeric', month: 'short'})}</span><span>${dayTotal ? 'SAR ' + fmt(dayTotal) : ''}</span></div>`;
       lastDay = day;
     }
     const k = kind(t), cls = k === 'income' ? 'pos' : k === 'ignore' ? 'ign' : 'neg';
@@ -247,9 +282,98 @@ function renderList(list) {
         <div class="sub">${esc(t.cat)}${t.card ? ' · *' + esc(t.card) : ''} · ${d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}${t.note ? ' · ' + esc(t.note) : ''}</div></div>
       <div class="a ${cls}">${k === 'income' ? '+' : ''}${fmt(t.total)}${fx}</div></div>`;
   });
-  $('#txlist').innerHTML = h;
+  return h;
 }
 function setFilter(c) { filterCat = c; renderMonth(); if (c) setTimeout(() => $('#txlist').scrollIntoView({behavior: 'smooth'}), 30); }
+
+// ---------- year ----------
+let curYear = new Date().getFullYear();
+function yearList(y) { return TX.filter(t => periodOf(t.ts).getFullYear() === y); }
+function renderYear() {
+  const y = curYear, list = yearList(y), T = totals(list);
+  const months = []; for (let m = 0; m < 12; m++) months.push(new Date(y, m, 1));
+  const data = months.map(d => ({d, ...totals(inPeriod(d))}));
+  const active = data.filter(x => x.spend > 0 || x.inc > 0).length;
+  const max = Math.max(1, ...data.map(x => x.spend));
+  const cats = Object.entries(T.by).sort((a, b) => b[1] - a[1]);
+  const cmax = cats.length ? cats[0][1] : 1;
+  const top = cats.slice(0, 6).map(x => x[0]);
+  let h = `<div class="card hero"><div class="lbl">Spent in ${y}</div><div class="big">SAR ${fmt(T.spend)}</div>
+    ${active ? `<div class="cmp">${active} month${active > 1 ? 's' : ''} with data · average SAR ${fmt0(T.spend / active)} a month</div>` : ''}
+    <div class="trio"><div><div class="lbl">Income</div><div class="v pos">${fmt0(T.inc)}</div></div>
+    <div><div class="lbl">Net</div><div class="v ${T.inc - T.spend >= 0 ? 'pos' : ''}">${T.inc - T.spend >= 0 ? '+' : '−'}${fmt0(Math.abs(T.inc - T.spend))}</div></div>
+    <div><div class="lbl">Transactions</div><div class="v">${list.filter(t => kind(t) === 'spend').length}</div></div></div></div>`;
+  h += `<div class="card"><h2>Month by month</h2><div class="chart">` + data.map(x => {
+    const other = x.spend - top.reduce((s, c) => s + (x.by[c] || 0), 0);
+    return `<div class="col" onclick="goMonth(${x.d.getTime()})"><div class="tv">${x.spend ? (x.spend >= 1000 ? (x.spend / 1000).toFixed(1) + 'k' : fmt0(x.spend)) : ''}</div>
+      <div class="stk" style="height:${x.spend / max * 140}px">${top.map(c => x.by[c] ? `<i style="display:block;height:${x.by[c] / x.spend * 100}%;background:${color(c)}"></i>` : '').join('')}${other > 0.5 ? `<i style="display:block;height:${other / x.spend * 100}%;background:#C7CFCB"></i>` : ''}</div>
+      <div class="lb">${MONTHS[x.d.getMonth()]}</div></div>`; }).join('') + `</div>
+    <div class="legend">${top.map(c => `<span><i class="dot" style="background:${color(c)}"></i>${esc(c)}</span>`).join('')}<span><i class="dot" style="background:#C7CFCB"></i>Other</span></div></div>`;
+  h += `<div class="card"><h2>Months</h2>` + data.filter(x => x.spend || x.inc).map(x => `<div class="kv" onclick="goMonth(${x.d.getTime()})"><span>${MONTHS_L[x.d.getMonth()]}</span><span>${fmt0(x.spend)} <span class="muted">/ +${fmt0(x.inc)}</span></span></div>`).join('') + `</div>`;
+  if (cats.length) h += `<div class="card"><h2>By category</h2>` + cats.map(([c, v]) => `
+      <div class="cat" onclick="searchCat(${esc(JSON.stringify(c))}, ${y})"><span class="dot" style="background:${color(c)}"></span>
+        <div class="nm"><div>${esc(c)}</div><div class="bar"><i style="width:${(v / cmax * 100).toFixed(1)}%;background:${color(c)}"></i></div></div>
+        <div class="amt">${fmt0(v)}<small>${active ? fmt0(v / active) + ' / mo' : ''}</small></div></div>`).join('') + `</div>`;
+  const mer = {}; list.forEach(t => { if (kind(t) === 'spend' && t.m) { const k = norm(t.m); mer[k] = mer[k] || {n: 0, v: 0, name: t.m, cat: t.cat}; mer[k].n++; mer[k].v += t.total; } });
+  const tm = Object.values(mer).sort((a, b) => b.v - a.v).slice(0, 15);
+  if (tm.length) h += `<div class="card"><h2>Top places and people</h2>` + tm.map(m => `<div class="cat" onclick="searchText(${esc(JSON.stringify(m.name))}, ${y})"><span class="dot" style="background:${color(m.cat)}"></span><div class="nm"><div dir="auto">${esc(m.name)}</div><small class="muted">${m.n}× · ${esc(m.cat)}</small></div><div class="amt">${fmt0(m.v)}</div></div>`).join('') + `</div>`;
+  if (!list.length) h += `<div class="empty">No transactions in ${y}.</div>`;
+  $('#main').innerHTML = h;
+}
+
+// ---------- search with date range ----------
+const ds = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const S = {q: '', from: '', to: '', cat: '', kind: 'all', preset: 'year'};
+function presetRange(p) {
+  const n = new Date(), t = ds(n);
+  if (p === 'month') { const [a] = period(periodOf(n.getTime())); return [ds(a), t]; }
+  if (p === '3m') return [ds(new Date(n.getFullYear(), n.getMonth() - 3, n.getDate() + 1)), t];
+  if (p === 'year') return [`${n.getFullYear()}-01-01`, t];
+  if (p === 'lastyear') return [`${n.getFullYear() - 1}-01-01`, `${n.getFullYear() - 1}-12-31`];
+  return ['', ''];
+}
+function setPreset(p) { S.preset = p; [S.from, S.to] = presetRange(p); renderSearch(); }
+function searchText(q, y) { S.q = q; S.cat = ''; S.preset = ''; S.from = y ? `${y}-01-01` : ''; S.to = y ? `${y}-12-31` : ''; view = 'search'; render(); scrollTo(0, 0); }
+function searchCat(c, y) { S.q = ''; S.cat = c; S.preset = ''; S.from = y ? `${y}-01-01` : ''; S.to = y ? `${y}-12-31` : ''; view = 'search'; render(); scrollTo(0, 0); }
+function renderSearch() {
+  if (!S.from && !S.to && S.preset === 'year') [S.from, S.to] = presetRange('year');
+  const presets = [['month', 'This month'], ['3m', 'Last 3 months'], ['year', 'This year'], ['lastyear', 'Last year'], ['all', 'All time']];
+  $('#main').innerHTML = `<div class="card">
+    <input type="search" id="sq" placeholder="Shop, person, category, amount…" value="${esc(S.q)}" dir="auto">
+    <div class="presets">${presets.map(([k, l]) => `<button class="${S.preset === k ? 'on' : ''}" onclick="setPreset('${k}')">${l}</button>`).join('')}</div>
+    <div class="dates"><input type="date" id="sfrom" value="${S.from}"><span class="muted">to</span><input type="date" id="sto" value="${S.to}"></div>
+    <div class="dates" style="margin-top:8px">
+      <select id="scat"><option value="">All categories</option>${CATS.map(c => `<option ${c.name === S.cat ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+      <select id="skind" style="max-width:40%"><option value="all">Spending + income</option><option value="spend" ${S.kind === 'spend' ? 'selected' : ''}>Spending</option><option value="income" ${S.kind === 'income' ? 'selected' : ''}>Income</option></select>
+    </div></div><div id="sres"></div>`;
+  $('#sq').oninput = e => { S.q = e.target.value; searchResults(); };
+  $('#sfrom').onchange = e => { S.from = e.target.value; S.preset = ''; renderSearch(); };
+  $('#sto').onchange = e => { S.to = e.target.value; S.preset = ''; renderSearch(); };
+  $('#scat').onchange = e => { S.cat = e.target.value; searchResults(); };
+  $('#skind').onchange = e => { S.kind = e.target.value; searchResults(); };
+  searchResults();
+}
+function searchResults() {
+  const a = S.from ? new Date(S.from + 'T00:00:00').getTime() : -Infinity;
+  const b = S.to ? new Date(S.to + 'T00:00:00').getTime() + 864e5 : Infinity;
+  let l = TX.filter(t => t.ts >= a && t.ts < b);
+  if (S.cat) l = l.filter(t => t.cat === S.cat);
+  if (S.kind !== 'all') l = l.filter(t => kind(t) === S.kind);
+  if (S.q.trim()) l = l.filter(t => matchText(t, S.q));
+  const T = totals(l);
+  const nSpend = l.filter(t => kind(t) === 'spend').length, nInc = l.filter(t => kind(t) === 'income').length;
+  let h = `<div class="card hero"><div class="lbl">${l.length} transaction${l.length === 1 ? '' : 's'}${S.from || S.to ? ` · ${S.from ? fmtDay(S.from) : 'start'} – ${S.to ? fmtDay(S.to) : 'today'}` : ''}</div>
+    <div class="trio"><div><div class="lbl">Spent (${nSpend})</div><div class="v">${fmt(T.spend)}</div></div><div><div class="lbl">Income (${nInc})</div><div class="v pos">${fmt(T.inc)}</div></div></div>`;
+  // by month when the result spans several months
+  const bym = {}; l.forEach(t => { if (kind(t) === 'spend') { const k = periodOf(t.ts).getTime(); bym[k] = (bym[k] || 0) + t.total; } });
+  const mk = Object.keys(bym).map(Number).sort((x, y) => y - x);
+  if (mk.length > 1) h += `<details style="margin-top:10px"><summary class="muted">By month (average ${fmt0(T.spend / mk.length)})</summary>` + mk.map(k => `<div class="kv"><span>${MONTHS[new Date(k).getMonth()]} ${new Date(k).getFullYear()}</span><span>${fmt(bym[k])}</span></div>`).join('') + `</details>`;
+  const cats = Object.entries(T.by).sort((x, y) => y[1] - x[1]);
+  if (cats.length > 1) h += `<details style="margin-top:6px"><summary class="muted">By category</summary>` + cats.map(([c, v]) => `<div class="kv"><span>${esc(c)}</span><span>${fmt(v)}</span></div>`).join('') + `</details>`;
+  h += `</div>` + txHtml(l, 'Nothing matches.', true);
+  $('#sres').innerHTML = h;
+}
+function fmtDay(s) { const d = new Date(s + 'T00:00:00'); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
 
 function renderTrends() {
   const months = [];
@@ -391,9 +515,9 @@ window.onUpdateProgress = p => { const g = $('#updgo'); if (!g) return;
   if (p < 0) { g.disabled = false; g.textContent = 'Update now'; } else if (p > 100) { g.textContent = 'Opening installer…'; g.disabled = false; } else g.textContent = p >= 0 ? `Downloading… ${p}%` : 'Downloading…'; };
 let tt; window.toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2200); };
 
-$('#prev').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); filterCat = null; render(); };
-$('#next').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); filterCat = null; render(); };
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => { view = b.dataset.v; render(); scrollTo(0, 0); });
+$('#prev').onclick = () => { if (view === 'year') curYear--; else cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); filterCat = null; render(); };
+$('#next').onclick = () => { if (view === 'year') curYear++; else cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); filterCat = null; render(); };
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { if (b.dataset.v === 'year' && view !== 'year') curYear = cur.getFullYear(); view = b.dataset.v; render(); scrollTo(0, 0); });
 
 cur = periodOf(Date.now());
 load(); render();
