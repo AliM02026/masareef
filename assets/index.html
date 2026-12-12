@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masareef</title>
+<style>
+:root{
+  --bg:#F4F6F5; --card:#FFFFFF; --ink:#16201C; --ink2:#5B6863; --line:#E3E8E6;
+  --brand:#0F6E4F; --brand2:#0B5A40; --spend:#B3261E; --inc:#1B7F3B; --chip:#EEF3F1;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#101513;--card:#1A211E;--ink:#E8EEEB;--ink2:#9AA8A2;--line:#2A3430;--chip:#23302B;--spend:#FF8A80;--inc:#7BD88F}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--brand2);color:#fff;padding:12px 16px 10px}
+header .row{display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px}
+.month{display:flex;align-items:center;gap:6px;margin-top:6px}
+.month b{flex:1;text-align:center;font-size:16px;font-weight:600}
+.month small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.iconbtn{background:rgba(255,255,255,.14);border:0;color:#fff;width:38px;height:34px;border-radius:10px;font-size:20px}
+.iconbtn:disabled{opacity:.3}
+main{padding:12px 12px 90px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hero .big{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.hero .lbl{color:var(--ink2);font-size:13px}
+.trio{display:flex;gap:10px;margin-top:12px}
+.trio>div{flex:1;background:var(--chip);border-radius:12px;padding:8px 10px}
+.trio .v{font-weight:650;font-size:15px}
+.cmp{font-size:12.5px;color:var(--ink2);margin-top:6px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink2);margin:4px 2px 10px;font-weight:650}
+.cat{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line)}
+.cat:first-of-type{border-top:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.cat .nm{flex:1;min-width:0}
+.cat .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:5px;border-radius:3px;background:var(--chip);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+.cat .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cat .amt small{display:block;color:var(--ink2);font-weight:400}
+.day{font-size:12.5px;color:var(--ink2);margin:14px 4px 6px;display:flex;justify-content:space-between}
+.tx{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border-radius:12px;margin-bottom:6px}
+.av{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none;font-size:14px}
+.tx .mid{flex:1;min-width:0}
+.tx .mer{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .sub{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .a{font-weight:650;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tx .a small{display:block;font-weight:400;font-size:11.5px;color:var(--ink2)}
+.neg{color:var(--ink)} .pos{color:var(--inc)} .ign{color:var(--ink2);text-decoration:line-through}
+.filter{display:flex;gap:8px;align-items:center;margin:4px 0 8px;flex-wrap:wrap}
+.chipx{background:var(--brand);color:#fff;border-radius:16px;padding:5px 12px;font-size:13px;border:0}
+input[type=search],input[type=text],input[type=number],textarea,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:10px 0 12px;color:var(--ink2);font:inherit;font-size:12.5px}
+nav button svg{display:block;margin:0 auto 2px;width:22px;height:22px}
+nav button.on{color:var(--brand);font-weight:650}
+.btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;margin-top:10px}
+.btn.sec{background:var(--chip);color:var(--ink)}
+.muted{color:var(--ink2);font-size:13px}
+.empty{text-align:center;color:var(--ink2);padding:30px 10px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px 24px;z-index:21;transform:translateY(100%);transition:transform .22s ease}
+.sheet.open{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 10px;font:inherit;font-size:13px;display:flex;align-items:center;gap:6px}
+.chips button.on{border-color:var(--brand);background:var(--chip);font-weight:650}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv span:first-child{color:var(--ink2)}
+pre{white-space:pre-wrap;background:var(--chip);padding:10px;border-radius:10px;font:13px/1.5 system-ui,"Noto Sans Arabic",sans-serif;direction:rtl;text-align:right}
+label.ck{display:flex;gap:10px;align-items:center;margin:10px 0}
+label.ck input{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:.95}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart .stk{width:100%;display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;min-height:2px}
+.chart .col.sel .stk{outline:2px solid var(--brand);outline-offset:1px}
+.chart .inc{width:100%;height:3px;background:var(--inc);border-radius:2px;margin-bottom:2px;position:relative}
+.chart .lb{font-size:10.5px;color:var(--ink2);margin-top:4px}
+.chart .tv{font-size:9.5px;color:var(--ink2);margin-bottom:2px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink2);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:5px}
+.rule{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.rule .p{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rule button{border:0;background:var(--chip);color:var(--ink);border-radius:8px;padding:4px 8px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.onb{padding:24px 8px}
+.onb h2{font-size:22px;text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:8px}
+.onb li{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Masareef</h1><span id="syncing" style="font-size:13px;opacity:.9"></span></div>
+  <div class="month" id="monthbar">
+    <button class="iconbtn" id="prev" aria-label="Previous month">‹</button>
+    <b id="mlabel"></b>
+    <button class="iconbtn" id="next" aria-label="Next month">›</button>
+  </div>
+</header>
+<div id="upd" style="display:none;background:#FFF4D6;color:#5A4300;padding:10px 14px;font-size:14px"></div>
+<main id="main"></main>
+<nav id="nav">
+  <button data-v="month" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Month</button>
+  <button data-v="trends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trends</button>
+  <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+</nav>
+<div class="sheet-bg" id="sheetbg"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- bridge (falls back to demo data when opened in a normal browser) ----------
+const A = window.Android || DemoBridge();
+let TX = [], CATS = [], CAT = {}, view = 'month', filterCat = null, query = '';
+let cur = new Date(); cur = new Date(cur.getFullYear(), cur.getMonth(), 1);
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_L = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n, d = 2) => Number(n).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+const fmt0 = n => fmt(Math.round(n), 0);
+
+function startDay() { return Math.max(1, Math.min(28, parseInt(A.getSetting('start_day', '1')) || 1)); }
+function period(d) { // [from, to) for the month whose label is d
+  const s = startDay();
+  if (s === 1) return [new Date(d.getFullYear(), d.getMonth(), 1), new Date(d.getFullYear(), d.getMonth() + 1, 1)];
+  return [new Date(d.getFullYear(), d.getMonth() - 1, s), new Date(d.getFullYear(), d.getMonth(), s)];
+}
+function periodOf(ts) { // label month for a timestamp
+  const t = new Date(ts), s = startDay();
+  if (s === 1 || t.getDate() < s) return new Date(t.getFullYear(), t.getMonth(), 1);
+  return new Date(t.getFullYear(), t.getMonth() + 1, 1);
+}
+function kind(t) { return (CAT[t.cat] || {kind: 'spend'}).kind; }
+function color(c) { return (CAT[c] || {}).color || '#9E9E9E'; }
+
+function load() {
+  try { TX = JSON.parse(A.transactions()); } catch (e) { TX = []; }
+  try { CATS = JSON.parse(A.categories()); } catch (e) { CATS = []; }
+  CAT = {}; CATS.forEach(c => CAT[c.name] = c);
+}
+function inPeriod(d) { const [a, b] = period(d); return TX.filter(t => t.ts >= a.getTime() && t.ts < b.getTime()); }
+function totals(list) {
+  let spend = 0, inc = 0; const by = {};
+  list.forEach(t => { const k = kind(t);
+    if (k === 'spend') { spend += t.total; by[t.cat] = (by[t.cat] || 0) + t.total; }
+    else if (k === 'income') inc += t.total; });
+  return {spend, inc, by};
+}
+
+// ---------- rendering ----------
+function render() {
+  $('#monthbar').style.display = view === 'settings' ? 'none' : 'flex';
+  const [a, b] = period(cur);
+  const s = startDay();
+  $('#mlabel').innerHTML = MONTHS_L[cur.getMonth()] + ' ' + cur.getFullYear() +
+    (s !== 1 ? `<small>${a.getDate()} ${MONTHS[a.getMonth()]} – ${new Date(b - 864e5).getDate()} ${MONTHS[new Date(b - 864e5).getMonth()]}</small>` : '');
+  const now = new Date();
+  $('#next').disabled = periodOf(now.getTime()) <= cur;
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === view));
+  if (!A.hasPermission()) return renderOnboarding();
+  if (view === 'month') renderMonth(); else if (view === 'trends') renderTrends(); else renderSettings();
+}
+
+function renderOnboarding() {
+  $('#monthbar').style.display = 'none';
+  const asked = A.getSetting('asked', '0') === '1';
+  $('#main').innerHTML = `<div class="card onb">
+    <h2>Your bank SMS, sorted automatically</h2>
+    <p class="muted">Masareef reads the transaction messages from your bank (BSF by default) and turns them into a monthly spending report.</p>
+    <ul class="muted">
+      <li>Only messages from your bank's sender are read. Codes (OTP) are ignored.</li>
+      <li>Everything is stored on this phone only. The app has no internet permission, so nothing can be uploaded.</li>
+      <li>New messages are added as they arrive.</li>
+    </ul>
+    <button class="btn" onclick="askPerm()">Allow SMS access</button>
+    ${asked ? '<button class="btn sec" onclick="Android.openAppSettings()">Open app settings</button><p class="muted">If the prompt does not appear, open app settings → Permissions → SMS → Allow.</p>' : ''}
+  </div>`;
+}
+function askPerm() { A.setSetting('asked', '1'); A.requestPermission(); }
+window.onPermission = ok => { if (ok) { doSync(true); } render(); };
+
+function renderMonth() {
+  const list = inPeriod(cur);
+  const T = totals(list);
+  // compare with the average of the previous three months that have data
+  let prev = [];
+  for (let i = 1; i <= 3; i++) { const d = new Date(cur.getFullYear(), cur.getMonth() - i, 1); const l = inPeriod(d); if (l.length) prev.push(totals(l).spend); }
+  const avg = prev.length ? prev.reduce((x, y) => x + y, 0) / prev.length : null;
+  const isNow = periodOf(Date.now()).getTime() === cur.getTime();
+  let cmp = '';
+  if (avg) {
+    const diff = T.spend - avg;
+    cmp = `<div class="cmp">${prev.length}-month average: SAR ${fmt0(avg)} · ${isNow ? 'so far ' : ''}${diff >= 0 ? fmt0(diff) + ' above' : fmt0(-diff) + ' below'}</div>`;
+  }
+  const cats = Object.entries(T.by).sort((x, y) => y[1] - x[1]);
+  const max = cats.length ? cats[0][1] : 1;
+  let h = `<div class="card hero">
+    <div class="lbl">Spent${isNow ? ' so far' : ''}</div>
+    <div class="big">SAR ${fmt(T.spend)}</div>${cmp}
+    <div class="trio">
+      <div><div class="lbl">Income</div><div class="v pos">${fmt0(T.inc)}</div></div>
+      <div><div class="lbl">Net</div><div class="v ${T.inc - T.spend >= 0 ? 'pos' : ''}">${T.inc - T.spend >= 0 ? '+' : '−'}${fmt0(Math.abs(T.inc - T.spend))}</div></div>
+      <div><div class="lbl">Transactions</div><div class="v">${list.filter(t => kind(t) === 'spend').length}</div></div>
+    </div></div>`;
+  if (cats.length) {
+    h += `<div class="card"><h2>By category</h2>` + cats.map(([c, v]) => `
+      <div class="cat" onclick="setFilter(${esc(JSON.stringify(c))})">
+        <span class="dot" style="background:${color(c)}"></span>
+        <div class="nm"><div>${esc(c)}</div><div class="bar"><i style="width:${(v / max * 100).toFixed(1)}%;background:${color(c)}"></i></div></div>
+        <div class="amt">${fmt0(v)}<small>${(v / T.spend * 100).toFixed(0)}%</small></div>
+      </div>`).join('') + `</div>`;
+  }
+  h += `<input type="search" id="q" placeholder="Search shop, category or amount" value="${esc(query)}">`;
+  if (filterCat) h += `<div class="filter"><button class="chipx" onclick="setFilter(null)">${esc(filterCat)} ✕</button></div>`;
+  h += `<div id="txlist"></div>`;
+  $('#main').innerHTML = h;
+  $('#q').oninput = e => { query = e.target.value; renderList(list); };
+  renderList(list);
+}
+
+function renderList(list) {
+  let l = list;
+  if (filterCat) l = l.filter(t => t.cat === filterCat);
+  if (query.trim()) { const q = query.trim().toLowerCase(); l = l.filter(t => (t.m + ' ' + t.cat + ' ' + t.total + ' ' + (t.note || '')).toLowerCase().includes(q)); }
+  if (!l.length) { $('#txlist').innerHTML = `<div class="empty">${TX.length ? 'No transactions here.' : 'No bank SMS found yet. Check the sender name in Settings.'}</div>`; return; }
+  let h = '', lastDay = '';
+  l.forEach(t => {
+    const d = new Date(t.ts);
+    const day = d.toDateString();
+    if (day !== lastDay) {
+      const dayTotal = l.filter(x => new Date(x.ts).toDateString() === day && kind(x) === 'spend').reduce((s, x) => s + x.total, 0);
+      h += `<div class="day"><span>${d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})}</span><span>${dayTotal ? 'SAR ' + fmt(dayTotal) : ''}</span></div>`;
+      lastDay = day;
+    }
+    const k = kind(t), cls = k === 'income' ? 'pos' : k === 'ignore' ? 'ign' : 'neg';
+    const name = t.m || t.cat;
+    const fx = t.cur !== 'SAR' ? `<small>${t.cur} ${fmt(t.amt)}</small>` : (t.fee > 0 ? `<small>incl. fee ${fmt(t.fee)}</small>` : '');
+    h += `<div class="tx" onclick="openTx(${t.id})">
+      <div class="av" style="background:${color(t.cat)}">${esc((t.cat || '?').charAt(0))}</div>
+      <div class="mid"><div class="mer" dir="auto">${esc(name)}</div>
+        <div class="sub">${esc(t.cat)}${t.card ? ' · *' + esc(t.card) : ''} · ${d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}${t.note ? ' · ' + esc(t.note) : ''}</div></div>
+      <div class="a ${cls}">${k === 'income' ? '+' : ''}${fmt(t.total)}${fx}</div></div>`;
+  });
+  $('#txlist').innerHTML = h;
+}
+function setFilter(c) { filterCat = c; renderMonth(); if (c) setTimeout(() => $('#txlist').scrollIntoView({behavior: 'smooth'}), 30); }
+
+function renderTrends() {
+  const months = [];
+  for (let i = 11; i >= 0; i--) months.push(new Date(cur.getFullYear(), cur.getMonth() - i, 1));
+  const data = months.map(d => ({d, ...totals(inPeriod(d))}));
+  const withData = data.filter(x => x.spend > 0 || x.inc > 0);
+  const max = Math.max(1, ...data.map(x => Math.max(x.spend, x.inc)));
+  // top categories across the window for stacking
+  const sum = {}; data.forEach(x => Object.entries(x.by).forEach(([c, v]) => sum[c] = (sum[c] || 0) + v));
+  const top = Object.entries(sum).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
+  let h = `<div class="card"><h2>Spending by month</h2><div class="chart">` + data.map(x => {
+    const segs = top.map(c => [c, x.by[c] || 0]);
+    const other = x.spend - segs.reduce((s, y) => s + y[1], 0);
+    const hh = x.spend / max * 140;
+    return `<div class="col ${x.d.getTime() === cur.getTime() ? 'sel' : ''}" onclick="goMonth(${x.d.getTime()})">
+      <div class="tv">${x.spend ? (x.spend >= 1000 ? (x.spend / 1000).toFixed(1) + 'k' : fmt0(x.spend)) : ''}</div>
+      <div class="stk" style="height:${hh}px">${segs.map(([c, v]) => v ? `<i style="display:block;height:${v / x.spend * 100}%;background:${color(c)}"></i>` : '').join('')}${other > 0.5 ? `<i style="display:block;height:${other / x.spend * 100}%;background:#C7CFCB"></i>` : ''}</div>
+      <div class="lb">${MONTHS[x.d.getMonth()]}</div></div>`;
+  }).join('') + `</div><div class="legend">${top.map(c => `<span><i class="dot" style="background:${color(c)}"></i>${esc(c)}</span>`).join('')}<span><i class="dot" style="background:#C7CFCB"></i>Other</span></div>
+    <p class="muted">Tap a month to open it.</p></div>`;
+  if (withData.length) {
+    const n = withData.length;
+    const avgSpend = withData.reduce((s, x) => s + x.spend, 0) / n, avgInc = withData.reduce((s, x) => s + x.inc, 0) / n;
+    h += `<div class="card"><h2>Average month (${n} month${n > 1 ? 's' : ''} with data)</h2>
+      <div class="kv"><span>Spending</span><b>SAR ${fmt0(avgSpend)}</b></div>
+      <div class="kv"><span>Income</span><b class="pos">SAR ${fmt0(avgInc)}</b></div>
+      <div style="height:8px"></div>` +
+      Object.entries(sum).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<div class="cat" onclick="goCat(${esc(JSON.stringify(c))})"><span class="dot" style="background:${color(c)}"></span><div class="nm"><div>${esc(c)}</div></div><div class="amt">${fmt0(v / n)}<small>/ month</small></div></div>`).join('') + `</div>`;
+  }
+  // top merchants
+  const mer = {}; data.forEach(x => inPeriod(x.d).forEach(t => { if (kind(t) === 'spend' && t.m) { const k = t.m.toUpperCase(); mer[k] = mer[k] || {n: 0, v: 0, name: t.m, cat: t.cat}; mer[k].n++; mer[k].v += t.total; } }));
+  const tm = Object.values(mer).sort((a, b) => b.v - a.v).slice(0, 10);
+  if (tm.length) h += `<div class="card"><h2>Top places (12 months)</h2>` + tm.map(m => `<div class="cat"><span class="dot" style="background:${color(m.cat)}"></span><div class="nm"><div dir="auto">${esc(m.name)}</div><small class="muted">${m.n} visits · ${esc(m.cat)}</small></div><div class="amt">${fmt0(m.v)}</div></div>`).join('') + `</div>`;
+  $('#main').innerHTML = h;
+}
+function goMonth(ts) { cur = new Date(ts); view = 'month'; filterCat = null; render(); scrollTo(0, 0); }
+function goCat(c) { view = 'month'; filterCat = c; render(); }
+
+function renderSettings() {
+  let rules = []; try { rules = JSON.parse(A.rules()); } catch (e) {}
+  const mine = rules.filter(r => r.user), seed = rules.filter(r => !r.user);
+  $('#main').innerHTML = `
+  <div class="card"><h2>Bank SMS senders</h2>
+    <p class="muted">Sender names to read, separated by commas. BSF messages come from “BSF”. Add others, for example AlRajhiBank or SNB-AlAhli.</p>
+    <input type="text" id="senders" value="${esc(A.senders())}">
+    <button class="btn" onclick="saveSenders()">Save and rescan</button></div>
+  <div class="card"><h2>Month</h2>
+    <p class="muted">Start each month on day… (use your salary day, e.g. 27, to see spending per pay cycle)</p>
+    <input type="number" id="sday" min="1" max="28" value="${startDay()}">
+    <button class="btn sec" onclick="saveDay()">Save</button></div>
+  <div class="card"><h2>Data</h2>
+    <label class="ck"><input type="checkbox" id="notify" ${A.getSetting('notify', '1') === '1' ? 'checked' : ''} onchange="Android.setSetting('notify', this.checked ? '1' : '0')"> Notify me when a new expense is added</label>
+    <button class="btn" onclick="doSync(true)">Rescan all SMS</button>
+    <button class="btn sec" onclick="A.exportCsv()">Export to CSV (Excel)</button>
+    <button class="btn sec" onclick="A.shareReport()">Send a report to Claude</button>
+    <p class="muted">The report lists bank messages the app couldn't read and the shops it couldn't sort, so they can be fixed in the next version. Share it into your Personal Finance project in the Claude app.</p>
+    <p class="muted">${TX.length} transactions stored on this phone. Your own category changes and notes are kept when you rescan.</p></div>
+  <div class="card"><h2>Add a category</h2>
+    <input type="text" id="ncat" placeholder="Category name">
+    <div class="chips" id="nkind"><button class="on" data-k="spend">Spending</button><button data-k="income">Income</button><button data-k="ignore">Not counted</button></div>
+    <button class="btn sec" onclick="addCat()">Add</button></div>
+  <div class="card"><h2>Your rules (${mine.length})</h2>
+    <p class="muted">Created when you change a category with “apply to all” ticked.</p>
+    ${mine.map(ruleRow).join('') || '<p class="muted">None yet.</p>'}
+    <details style="margin-top:10px"><summary class="muted">Built-in rules (${seed.length})</summary>${seed.map(ruleRow).join('')}</details></div>
+  <div class="card"><h2>Updates</h2><p class="muted">New versions come from github.com/AliM02026/masareef. Android only installs them if they are signed with the same key as this app.</p>
+    <button class="btn sec" id="updbtn" onclick="A.checkUpdate(true);this.textContent='Checking…'">Check for updates</button></div>
+  <div class="card"><h2>Privacy</h2><p class="muted">Your SMS and transactions never leave this phone. The only internet use is downloading updates from GitHub, which sends nothing about you. Transactions are kept in the app's private storage and are excluded from cloud backup. Uninstalling the app deletes them.</p>
+  <p class="muted">Version ${esc(A.version())}</p></div>`;
+  document.querySelectorAll('#nkind button').forEach(b => b.onclick = () => { document.querySelectorAll('#nkind button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+}
+function ruleRow(r) { return `<div class="rule"><span class="dot" style="background:${color(r.cat)}"></span><span class="p" dir="auto">${esc(r.pattern)}</span><span class="muted">${esc(r.cat)}</span><button onclick="delRule(${r.id})">✕</button></div>`; }
+function delRule(id) { A.deleteRule(id); load(); renderSettings(); toast('Rule removed'); }
+function saveSenders() { const v = $('#senders').value.trim(); if (!v) return; $('#syncing').innerHTML = '<span class="spin"></span> Scanning'; A.setSenders(v); }
+function saveDay() { A.setSetting('start_day', String(Math.max(1, Math.min(28, parseInt($('#sday').value) || 1)))); cur = periodOf(Date.now()); toast('Saved'); }
+function addCat() {
+  const n = $('#ncat').value.trim(); if (!n) return;
+  const k = document.querySelector('#nkind button.on').dataset.k;
+  const palette = ['#7CB342', '#F4511E', '#039BE5', '#8D6E63', '#EC407A', '#26A69A', '#FFA000', '#5C6BC0'];
+  A.addCategory(n, k, palette[CATS.length % palette.length]); load(); renderSettings(); toast('Category added');
+}
+
+// ---------- transaction sheet ----------
+let sheetTx = null, sheetCat = null;
+function openTx(id) {
+  const t = TX.find(x => x.id === id); if (!t) return;
+  sheetTx = t; sheetCat = t.cat;
+  const d = new Date(t.ts);
+  const groups = [['spend', 'Spending'], ['income', 'Income'], ['ignore', 'Not counted']];
+  $('#sheet').innerHTML = `<div class="grab"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <div style="min-width:0"><div style="font-size:18px;font-weight:700" dir="auto">${esc(t.m || t.cat)}</div>
+      <div class="muted">${d.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'})}</div></div>
+      <div style="font-size:20px;font-weight:700;white-space:nowrap">SAR ${fmt(t.total)}</div></div>
+    <div style="margin-top:8px">
+      ${t.cur !== 'SAR' ? `<div class="kv"><span>Original amount</span><span>${t.cur} ${fmt(t.amt)} × ${t.rate}</span></div>` : ''}
+      ${t.fee > 0 ? `<div class="kv"><span>Bank fee included</span><span>SAR ${fmt(t.fee)}</span></div>` : ''}
+      ${t.card ? `<div class="kv"><span>Card / account</span><span>*${esc(t.card)}</span></div>` : ''}
+    </div>
+    <h2 style="margin-top:14px">Category</h2>
+    ${groups.map(([k, lbl]) => `<div class="muted" style="margin-top:6px">${lbl}</div><div class="chips">` + CATS.filter(c => c.kind === k).map(c => `<button data-c="${esc(c.name)}" class="${c.name === t.cat ? 'on' : ''}"><i class="dot" style="background:${c.color}"></i>${esc(c.name)}</button>`).join('') + `</div>`).join('')}
+    ${t.m ? `<label class="ck"><input type="checkbox" id="applyall" checked><span>Apply to everything from “<bdi>${esc(t.m)}</bdi>”, now and in future</span></label>` : ''}
+    <input type="text" id="note" placeholder="Note (optional)" value="${esc(t.note || '')}">
+    <button class="btn" onclick="saveTx()">Save</button>
+    <details style="margin-top:12px"><summary class="muted">Original SMS</summary><pre>${esc(t.body)}</pre></details>`;
+  document.querySelectorAll('#sheet .chips button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#sheet .chips button').forEach(x => x.classList.remove('on')); b.classList.add('on'); sheetCat = b.dataset.c; });
+  $('#sheetbg').style.display = 'block';
+  requestAnimationFrame(() => $('#sheet').classList.add('open'));
+}
+function closeSheet() { $('#sheet').classList.remove('open'); $('#sheetbg').style.display = 'none'; sheetTx = null; }
+$('#sheetbg').onclick = closeSheet;
+function saveTx() {
+  const t = sheetTx; if (!t) return;
+  const all = $('#applyall') ? $('#applyall').checked : false;
+  let n = 1;
+  if (sheetCat !== t.cat || all) n = A.setCategory(t.id, sheetCat, all);
+  const note = $('#note').value.trim();
+  if (note !== (t.note || '')) A.setNote(t.id, note);
+  closeSheet(); load(); render();
+  toast(n > 1 ? `Updated ${n} transactions` : 'Saved');
+}
+window.goBack = () => { if (sheetTx) { closeSheet(); return true; } if (filterCat) { setFilter(null); return true; } if (view !== 'month') { view = 'month'; render(); return true; } return false; };
+
+// ---------- sync ----------
+function doSync(full) { if (!A.hasPermission()) return; $('#syncing').innerHTML = '<span class="spin"></span> ' + (full ? 'Scanning all SMS' : ''); A.sync(!!full); }
+window.onSynced = n => { $('#syncing').textContent = ''; load(); render(); if (n > 0) toast(`${n} new transaction${n > 1 ? 's' : ''}`); else if (n === -1) toast(`${TX.length} transactions found`); };
+window.onResumeApp = () => { doSync(false); if (A.checkUpdate) A.checkUpdate(false); };
+let updInfo = null;
+window.onUpdate = (info, manual, err) => {
+  const b = $('#updbtn'); if (b) b.textContent = 'Check for updates';
+  if (err) { if (manual) toast('Could not check: ' + err); return; }
+  updInfo = info;
+  if (!info) { if (manual) toast('You have the latest version'); $('#upd').style.display = 'none'; return; }
+  $('#upd').innerHTML = `<b>Version ${esc(info.versionName)} is available.</b> ${esc(info.notes || '')}<button class="btn" id="updgo" onclick="A.installUpdate();this.disabled=true">Update now</button>`;
+  $('#upd').style.display = 'block';
+};
+window.onUpdateProgress = p => { const g = $('#updgo'); if (!g) return;
+  if (p < 0) { g.disabled = false; g.textContent = 'Update now'; } else if (p > 100) { g.textContent = 'Opening installer…'; g.disabled = false; } else g.textContent = p >= 0 ? `Downloading… ${p}%` : 'Downloading…'; };
+let tt; window.toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2200); };
+
+$('#prev').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); filterCat = null; render(); };
+$('#next').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); filterCat = null; render(); };
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { view = b.dataset.v; render(); scrollTo(0, 0); });
+
+cur = periodOf(Date.now());
+load(); render();
+if (A.hasPermission()) doSync(TX.length === 0);
+if (A.checkUpdate) A.checkUpdate(false);
+
+// ---------- demo bridge for testing in a desktop browser ----------
+function DemoBridge() {
+  const st = {asked: '0', start_day: '1', notify: '1'};
+  const cats = [["Groceries","spend","#2E7D32"],["Restaurants & cafes","spend","#EF6C00"],["Fuel & car","spend","#5D4037"],["Household goods","spend","#00838F"],["Shopping","spend","#AD1457"],["Health & pharmacy","spend","#C62828"],["Laundry, salon & tailoring","spend","#6A1B9A"],["Subscriptions & software","spend","#4527A0"],["Utilities & telecom","spend","#F9A825"],["Trading deposits","spend","#00695C"],["Family transfers","spend","#D81B60"],["School fees","spend","#3949AB"],["Other shops","spend","#9E9E9E"],["Salary","income","#1B5E20"],["Credit card payment","ignore","#BDBDBD"]].map(c => ({name: c[0], kind: c[1], color: c[2]}));
+  const shops = [["ALDREES DMM","Fuel & car",147],["Al-Zahrani Center","Groceries",312.5],["TAFANI AL SHARQ TRADIN","Restaurants & cafes",16],["PANDA RETAIL CO","Groceries",88.75],["ALDAWAA PHARMACY","Health & pharmacy",64],["MOL ATWFER","Household goods",45],["Neteller.com","Trading deposits",3921.78],["Google YouTubePremium","Subscriptions & software",30.59],["فلان الفلاني","Family transfers",1000],["روضة الأطفال","School fees",1500],["ALI ANAYA CAMPANY","Other shops",69.9]];
+  const tx = []; let id = 1; const now = Date.now();
+  for (let m = 0; m < 6; m++) for (let i = 0; i < 18; i++) { const s = shops[(i * 7 + m) % shops.length]; tx.push({id: id++, ts: now - m * 30 * 864e5 - i * 1.6 * 864e5, type: 'purchase', cat: s[1], m: s[0], card: '1111', cur: 'SAR', amt: s[2], rate: 1, sar: s[2], fee: 0, total: s[2] * (0.8 + (i % 5) / 10), note: '', manual: 0, body: 'شراء عبر نقاط البيع\nبـ SAR ' + s[2] + '\nمن ' + s[0] + '\nمدى *1111', sender: 'BSF'}); }
+  for (let m = 0; m < 6; m++) tx.push({id: id++, ts: now - m * 30 * 864e5 - 2 * 864e5, type: 'salary', cat: 'Salary', m: '', card: '4444', cur: 'SAR', amt: 28080, rate: 1, sar: 28080, fee: 0, total: 28080, note: '', manual: 0, body: 'إيداع راتب', sender: 'BSF'});
+  tx.sort((a, b) => b.ts - a.ts);
+  return {
+    hasPermission: () => st.asked === '1', requestPermission: () => setTimeout(() => onPermission(true), 300), openAppSettings() {},
+    sync: full => setTimeout(() => onSynced(full ? -1 : 0), 400), transactions: () => JSON.stringify(tx), categories: () => JSON.stringify(cats),
+    addCategory: (n, k, c) => cats.push({name: n, kind: k, color: c}), rules: () => JSON.stringify([{id: 1, pattern: 'ALDREES', cat: 'Fuel & car', user: 0}]), deleteRule() {},
+    setCategory: (i, c, all) => { const t = tx.find(x => x.id === i); let n = 0; tx.forEach(x => { if (x === t || (all && x.m === t.m)) { x.cat = c; n++; } }); return n; },
+    setNote: (i, n) => tx.find(x => x.id === i).note = n, senders: () => 'BSF', setSenders() {}, getSetting: (k, d) => st[k] ?? d, setSetting: (k, v) => st[k] = v,
+    exportCsv: () => toast('Export (demo)'), shareReport: () => toast('Report (demo)'), version: () => 'demo'};
+}
+</script>
+</body>
+</html>
