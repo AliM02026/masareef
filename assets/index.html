@@ -158,6 +158,8 @@ function color(c) { return (CAT[c] || {}).color || '#9E9E9E'; }
 
 function load() {
   try { TX = JSON.parse(A.transactions()); } catch (e) { TX = []; }
+  // t.m is the name shown (your rename if any); t.sms is the name as written in the SMS
+  TX.forEach(t => { t.sms = t.m || ''; if (t.alias) t.m = t.alias; });
   try { CATS = JSON.parse(A.categories()); } catch (e) { CATS = []; }
   CAT = {}; CATS.forEach(c => CAT[c.name] = c);
 }
@@ -253,7 +255,7 @@ function norm(x) {
     .replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/\s+/g, ' ').trim();
 }
 function matchText(t, q) {
-  const hay = norm([t.m, t.cat, t.note, t.body, fmt(t.total), String(t.total)].join(' '));
+  const hay = norm([t.m, t.sms, t.cat, t.note, t.body, fmt(t.total), String(t.total)].join(' '));
   return norm(q).split(' ').every(w => hay.includes(w));
 }
 function renderList(list) {
@@ -445,7 +447,7 @@ function renderSettings() {
   <p class="muted">Version ${esc(A.version())}</p></div>`;
   document.querySelectorAll('#nkind button').forEach(b => b.onclick = () => { document.querySelectorAll('#nkind button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
 }
-function ruleRow(r) { return `<div class="rule"><span class="dot" style="background:${color(r.cat)}"></span><span class="p" dir="auto">${esc(r.pattern)}</span><span class="muted">${esc(r.cat)}</span><button onclick="delRule(${r.id})">✕</button></div>`; }
+function ruleRow(r) { return `<div class="rule"><span class="dot" style="background:${color(r.cat)}"></span><span class="p" dir="auto">${esc(r.pattern)}${r.name ? ' → ' + esc(r.name) : ''}</span><span class="muted">${esc(r.cat)}</span><button onclick="delRule(${r.id})">✕</button></div>`; }
 function delRule(id) { A.deleteRule(id); load(); renderSettings(); toast('Rule removed'); }
 function saveSenders() { const v = $('#senders').value.trim(); if (!v) return; $('#syncing').innerHTML = '<span class="spin"></span> Scanning'; A.setSenders(v); }
 function saveDay() { A.setSetting('start_day', String(Math.max(1, Math.min(28, parseInt($('#sday').value) || 1)))); cur = periodOf(Date.now()); toast('Saved'); }
@@ -475,7 +477,10 @@ function openTx(id) {
     </div>
     <h2 style="margin-top:14px">Category</h2>
     ${groups.map(([k, lbl]) => `<div class="muted" style="margin-top:6px">${lbl}</div><div class="chips">` + CATS.filter(c => c.kind === k).map(c => `<button data-c="${esc(c.name)}" class="${c.name === t.cat ? 'on' : ''}"><i class="dot" style="background:${c.color}"></i>${esc(c.name)}</button>`).join('') + `</div>`).join('')}
-    ${t.m ? `<label class="ck"><input type="checkbox" id="applyall" checked><span>Apply to everything from “<bdi>${esc(t.m)}</bdi>”, now and in future</span></label>` : ''}
+    ${t.sms ? `<h2 style="margin-top:14px">Shop name</h2>
+    <input type="text" id="alias" value="${esc(t.m)}" dir="auto">
+    ${t.sms !== t.m ? `<div class="muted" style="margin-top:4px">In the SMS: <bdi>${esc(t.sms)}</bdi></div>` : ''}
+    <label class="ck"><input type="checkbox" id="applyall" checked><span>Apply to everything from “<bdi>${esc(t.sms)}</bdi>”, now and in future</span></label>` : ''}
     <input type="text" id="note" placeholder="Note (optional)" value="${esc(t.note || '')}">
     <button class="btn" onclick="saveTx()">Save</button>
     <details style="margin-top:12px"><summary class="muted">Original SMS</summary><pre>${esc(t.body)}</pre></details>`;
@@ -491,6 +496,8 @@ function saveTx() {
   const all = $('#applyall') ? $('#applyall').checked : false;
   let n = 1;
   if (sheetCat !== t.cat || all) n = A.setCategory(t.id, sheetCat, all);
+  const al = $('#alias') ? $('#alias').value.trim() : t.m;
+  if (al !== t.m && A.setAlias) n = Math.max(n, A.setAlias(t.id, al, all));
   const note = $('#note').value.trim();
   if (note !== (t.note || '')) A.setNote(t.id, note);
   closeSheet(); load(); render();
@@ -538,7 +545,7 @@ function DemoBridge() {
     sync: full => setTimeout(() => onSynced(full ? -1 : 0), 400), transactions: () => JSON.stringify(tx), categories: () => JSON.stringify(cats),
     addCategory: (n, k, c) => cats.push({name: n, kind: k, color: c}), rules: () => JSON.stringify([{id: 1, pattern: 'ALDREES', cat: 'Fuel & car', user: 0}]), deleteRule() {},
     setCategory: (i, c, all) => { const t = tx.find(x => x.id === i); let n = 0; tx.forEach(x => { if (x === t || (all && x.m === t.m)) { x.cat = c; n++; } }); return n; },
-    setNote: (i, n) => tx.find(x => x.id === i).note = n, senders: () => 'BSF', setSenders() {}, getSetting: (k, d) => st[k] ?? d, setSetting: (k, v) => st[k] = v,
+    setNote: (i, n) => tx.find(x => x.id === i).note = n, setAlias: (i, a, all) => { const t = tx.find(x => x.id === i); let n = 0; tx.forEach(x => { if (x === t || (all && x.m === t.m)) { x.alias = a; n++; } }); return n; }, senders: () => 'BSF', setSenders() {}, getSetting: (k, d) => st[k] ?? d, setSetting: (k, v) => st[k] = v,
     exportCsv: () => toast('Export (demo)'), shareReport: () => toast('Report (demo)'), version: () => 'demo'};
 }
 </script>

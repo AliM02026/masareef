@@ -83,6 +83,7 @@ public class Repo {
                 v.put("type", p.type);
                 v.put("category", Db.categorize(rules, p));
                 v.put("merchant", p.merchant);
+                v.put("alias", Db.aliasFor(rules, p.merchant));
                 v.put("card", p.card);
                 v.put("currency", p.currency);
                 v.put("amount", p.amount);
@@ -94,7 +95,8 @@ public class Repo {
                 if (row > 0) {
                     try {
                         JSONObject o = new JSONObject();
-                        o.put("merchant", p.merchant);
+                        String al = v.getAsString("alias");
+                        o.put("merchant", al != null && al.length() > 0 ? al : p.merchant);
                         o.put("total", p.total);
                         o.put("category", v.getAsString("category"));
                         o.put("type", p.type);
@@ -125,7 +127,7 @@ public class Repo {
     public String allTx() {
         JSONArray a = new JSONArray();
         Cursor c = db.getReadableDatabase().rawQuery("SELECT _id, ts, type, category, merchant, card, currency, amount, rate,"
-                + " sar, fee, total, note, manual, body, sender FROM tx ORDER BY ts DESC", null);
+                + " sar, fee, total, note, manual, body, sender, alias FROM tx ORDER BY ts DESC", null);
         try {
             while (c.moveToNext()) {
                 JSONObject o = new JSONObject();
@@ -145,6 +147,7 @@ public class Repo {
                 o.put("manual", c.getInt(13));
                 o.put("body", c.getString(14));
                 o.put("sender", c.getString(15));
+                o.put("alias", c.isNull(16) ? "" : c.getString(16));
                 a.put(o);
             }
         } catch (Exception ignored) {
@@ -183,7 +186,7 @@ public class Repo {
 
     public String rulesJson() {
         JSONArray a = new JSONArray();
-        Cursor c = db.getReadableDatabase().rawQuery("SELECT _id, pattern, category, user FROM rules ORDER BY user DESC, pattern", null);
+        Cursor c = db.getReadableDatabase().rawQuery("SELECT _id, pattern, category, user, name FROM rules ORDER BY user DESC, pattern", null);
         try {
             while (c.moveToNext()) {
                 JSONObject o = new JSONObject();
@@ -191,6 +194,7 @@ public class Repo {
                 o.put("pattern", c.getString(1));
                 o.put("cat", c.getString(2));
                 o.put("user", c.getInt(3));
+                o.put("name", c.isNull(4) ? "" : c.getString(4));
                 a.put(o);
             }
         } catch (Exception ignored) {
@@ -219,14 +223,45 @@ public class Repo {
         c.close();
         if (merchant == null || merchant.trim().isEmpty()) return 1;
         String pattern = merchant.toUpperCase(Locale.US).trim();
-        ContentValues r = new ContentValues();
-        r.put("pattern", pattern);
-        r.put("category", cat);
-        r.put("user", 1);
-        w.insertWithOnConflict("rules", null, r, SQLiteDatabase.CONFLICT_REPLACE);
+        upsertRule(w, pattern, cat, null);
         ContentValues u = new ContentValues();
         u.put("category", cat);
         return w.update("tx", u, "manual=0 AND upper(merchant)=?", new String[]{pattern}) + 1;
+    }
+
+    /** Insert or update a user rule; a null category or name keeps the existing value. */
+    private void upsertRule(SQLiteDatabase w, String pattern, String cat, String name) {
+        Cursor c = w.rawQuery("SELECT category, name FROM rules WHERE pattern=?", new String[]{pattern});
+        String oldCat = null, oldName = "";
+        if (c.moveToFirst()) { oldCat = c.getString(0); oldName = c.isNull(1) ? "" : c.getString(1); }
+        c.close();
+        ContentValues r = new ContentValues();
+        r.put("pattern", pattern);
+        r.put("category", cat != null ? cat : oldCat);
+        r.put("name", name != null ? name : oldName);
+        r.put("user", 1);
+        w.insertWithOnConflict("rules", null, r, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    /** Rename the shop shown for one transaction, or for every transaction from the same SMS merchant name. */
+    public int setAlias(long id, String name, boolean allSameMerchant) {
+        SQLiteDatabase w = db.getWritableDatabase();
+        name = name == null ? "" : name.trim();
+        String merchant = null, cat = null;
+        Cursor c = w.rawQuery("SELECT merchant, category FROM tx WHERE _id=?", new String[]{String.valueOf(id)});
+        if (c.moveToFirst()) { merchant = c.getString(0); cat = c.getString(1); }
+        c.close();
+        if (name.equalsIgnoreCase(merchant == null ? "" : merchant.trim())) name = "";
+        ContentValues v = new ContentValues();
+        v.put("alias", name);
+        if (!allSameMerchant || merchant == null || merchant.trim().isEmpty())
+            return w.update("tx", v, "_id=?", new String[]{String.valueOf(id)});
+        String pattern = merchant.toUpperCase(Locale.US).trim();
+        Cursor rc = w.rawQuery("SELECT 1 FROM rules WHERE pattern=?", new String[]{pattern});
+        boolean exists = rc.moveToFirst();
+        rc.close();
+        upsertRule(w, pattern, exists ? null : cat, name);
+        return w.update("tx", v, "upper(merchant)=?", new String[]{pattern});
     }
 
     public void setNote(long id, String note) {
@@ -252,6 +287,7 @@ public class Repo {
                 if (p == null) continue;
                 ContentValues v = new ContentValues();
                 v.put("category", Db.categorize(rules, p));
+                v.put("alias", Db.aliasFor(rules, p.merchant));
                 w.update("tx", v, "_id=?", new String[]{String.valueOf(c.getLong(0))});
             }
             w.setTransactionSuccessful();
@@ -262,16 +298,16 @@ public class Repo {
     }
 
     public String csv() {
-        StringBuilder b = new StringBuilder("﻿date,time,kind,category,merchant,card,currency,amount,rate,fee_sar,total_sar,note\n");
+        StringBuilder b = new StringBuilder("﻿date,time,kind,category,merchant,sms_name,card,currency,amount,rate,fee_sar,total_sar,note\n");
         java.text.SimpleDateFormat d = new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US);
         java.text.SimpleDateFormat t = new java.text.SimpleDateFormat("HH:mm", Locale.US);
-        Cursor c = db.getReadableDatabase().rawQuery("SELECT t.ts, t.type, t.category, t.merchant, t.card, t.currency, t.amount,"
-                + " t.rate, t.fee, t.total, t.note, k.kind FROM tx t LEFT JOIN categories k ON k.name=t.category ORDER BY t.ts", null);
+        Cursor c = db.getReadableDatabase().rawQuery("SELECT t.ts, t.type, t.category, CASE WHEN t.alias<>'' THEN t.alias ELSE t.merchant END, t.card, t.currency, t.amount,"
+                + " t.rate, t.fee, t.total, t.note, k.kind, t.merchant FROM tx t LEFT JOIN categories k ON k.name=t.category ORDER BY t.ts", null);
         while (c.moveToNext()) {
             java.util.Date when = new java.util.Date(c.getLong(0));
             b.append(d.format(when)).append(',').append(t.format(when)).append(',')
                     .append(c.getString(11) == null ? "spend" : c.getString(11)).append(',')
-                    .append(q(c.getString(2))).append(',').append(q(c.getString(3))).append(',')
+                    .append(q(c.getString(2))).append(',').append(q(c.getString(3))).append(',').append(q(c.getString(12))).append(',')
                     .append(q(c.getString(4))).append(',').append(c.getString(5)).append(',')
                     .append(String.format(Locale.US, "%.2f,%s,%.2f,%.2f,", c.getDouble(6), c.getDouble(7), c.getDouble(8), c.getDouble(9)))
                     .append(q(c.getString(10))).append('\n');

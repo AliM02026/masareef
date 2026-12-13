@@ -166,6 +166,9 @@ public class MainActivity extends Activity {
         public void setNote(long id, String note) { repo.setNote(id, note); }
 
         @JavascriptInterface
+        public int setAlias(long id, String name, boolean all) { return repo.setAlias(id, name, all); }
+
+        @JavascriptInterface
         public String senders() { return repo.db().getSetting("senders", "BSF"); }
 
         @JavascriptInterface
